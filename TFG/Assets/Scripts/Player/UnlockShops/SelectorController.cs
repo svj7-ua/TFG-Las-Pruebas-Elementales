@@ -207,7 +207,7 @@ public class SelectorController : MonoBehaviour
 
     private void ClearEquippedItem()
     {
-        if (column == -1)
+        if (!isSpellCardSelector)
         {
             GameData.equipedRune = EnumRunes.None; // Clear the equipped rune in GameData
             GameData.rune = null;
