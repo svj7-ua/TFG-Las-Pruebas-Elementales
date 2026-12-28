@@ -69,6 +69,20 @@ There are 34 passive runes behind a common [`IItem`](TFG/Assets/Scripts/Player/I
 |:---:|:---:|
 | <img src="docs/images/combat-boss-widow.png" alt="The player fighting the Grafted Widow" width="400"> | <img src="docs/images/combat-boss-golem.png" alt="The Ancient Golem firing a large beam at the player" width="400"> |
 
+### Saving and settings
+
+After the thesis I rewrote the save system, which used `BinaryFormatter` and only saved when quitting from the menu.
+
+- **Autosave:** [`SaveSystem`](TFG/Assets/Scripts/Data/SaveSystem.cs) saves after each purchase, equipment change and finished run, and when the game closes.
+- **Readable format:** progress is stored as versioned JSON. [`SaveFile`](TFG/Assets/Scripts/Data/SaveFile.cs) stores unlocks by name instead of by position, so adding new runes or cards doesn't mix up old saves.
+- **Safe writes:** each save goes to a temporary file first and then replaces the old one, which is kept as a backup.
+- **Recovery:** if the save is damaged, the game loads the backup. The damaged file is renamed, never deleted.
+- **Old saves:** progress from the previous binary format is [imported automatically](TFG/Assets/Scripts/Data/LegacySaveImporter.cs).
+
+The settings menu controls the display, resolution, full screen and volume. [`GameSettings`](TFG/Assets/Scripts/Data/GameSettings.cs) keeps them in `PlayerPrefs`, separate from the player's progress.
+
+<p align="center"><img src="docs/images/settings.png" alt="The settings menu with display, resolution, full screen and audio options" width="500"></p>
+
 ### Pixel art
 
 The player has idle, run and attack animations in four directions, at 64×64 pixels per frame.
@@ -83,7 +97,7 @@ The player has idle, run and attack animations in four directions, at 64×64 pix
 |:---:|:---:|
 | <img src="docs/images/lobby.png" alt="The lobby with two vendors and the summoning circle" width="400"> | <img src="docs/images/inventory.png" alt="The inventory with runes on the left and three rows of spell cards" width="400"> |
 
-![The interface during a run: health, gems, cooldowns, elements and minimap](docs/images/hud.png)
+![The interface during a run: health, gems, attack cooldowns and minimap](docs/images/hud.png)
 
 ## Controls
 
@@ -111,7 +125,7 @@ To browse the project, open the `TFG` folder with **Unity 2022.3.36f1** (Univers
 | `Scripts/Dungeon_generation_Scripts`, `Namespaces` | Level generation, graph and A\* types |
 | `Scripts/Player` | Player, inventory, spell cards, runes and shops |
 | `Scripts/Enemies` | Enemy and boss behaviour |
-| `Scripts/Data` | Save data |
+| `Scripts/Data` | Save system and settings |
 | `Scenes` | Main menu, lobby and game |
 
 ## What comes next
@@ -120,7 +134,8 @@ To browse the project, open the `TFG` folder with **Unity 2022.3.36f1** (Univers
 - More enemies, spell cards and runes
 - Better feedback when the player is hit
 - Object pooling, to avoid frame drops when many attacks spawn at once
-- A clearer minimap and more options, including key rebinding
+- A clearer minimap
+- Key rebinding
 
 ## License
 
