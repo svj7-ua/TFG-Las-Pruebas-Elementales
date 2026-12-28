@@ -89,11 +89,14 @@ public class PlayerController_test : MonoBehaviour
 
     private Vector3 movementInput; // Input for movement
 
+    private bool endRunFlag = false;    // Flag to avoid multiple calls to FinishRun
+
     // Start is called before the first frame update
     void Start()
     {
         rigidBody = GetComponent<Rigidbody>();
         animator = GetComponent<Animator>();
+        endRunFlag = false;
     }
 
     // Update is called once per frame
@@ -663,6 +666,11 @@ public class PlayerController_test : MonoBehaviour
 
     public void FinishRun()
     {
+
+        if(endRunFlag)
+            return;
+        endRunFlag = true;
+
         // Pause the game and show victory screen
         Time.timeScale = 0;
         gameOver = true;

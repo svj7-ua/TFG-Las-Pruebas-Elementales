@@ -96,6 +96,7 @@ public class MenuButtons : MonoBehaviour
         if (settingsMenu != null)
         {
             settingsMenu.SetActive(false);
+            GameSettings.Save();   // flush PlayerPrefs to disk
         }
         else
         {
@@ -128,9 +129,7 @@ public class MenuButtons : MonoBehaviour
         // Quits the application
         Debug.Log("Quitting game...");
         // Saves the player data before quitting
-        Debug.LogWarning("Stored Data: " + GameData.gems + ", " + GameData.equipedSpellCard + ", " + GameData.equipedSpellCardType + ", " + GameData.equipedRune);
-        PlayerGameData playerData = new PlayerGameData(GameData.gems, GameData.unlockedSpellCards, GameData.unlockedRunes, GameData.equipedSpellCard, GameData.equipedSpellCardType, GameData.equipedRune, GameData.volume, GameData.resolutionIndex, GameData.displayIndex);
-        SaveSystem.SavePlayerData(playerData);
+        SaveSystem.Save();
         Debug.Log("Player data saved before quitting.");
 
         Application.Quit();
@@ -141,7 +140,7 @@ public class MenuButtons : MonoBehaviour
 
         GameObject player = GameObject.FindGameObjectWithTag("Player");
         player.GetComponent<PlayerController_test>().FinishRun();
-
+        
         // Sets its parent object to inactive
         
         gameObject.SetActive(false);

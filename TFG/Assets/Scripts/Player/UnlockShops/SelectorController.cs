@@ -207,7 +207,7 @@ public class SelectorController : MonoBehaviour
 
     private void ClearEquippedItem()
     {
-        if (column == -1)
+        if (!isSpellCardSelector)
         {
             GameData.equipedRune = EnumRunes.None; // Clear the equipped rune in GameData
             GameData.rune = null;
@@ -228,6 +228,7 @@ public class SelectorController : MonoBehaviour
             Debug.Log("Item already equipped, unequipping...");
             Unequip(); // If the selected item is already equipped, unequip it
             ClearEquippedItem();
+            SaveSystem.Save();
             return;
         }
 
@@ -237,6 +238,7 @@ public class SelectorController : MonoBehaviour
         }
 
         Equip(); // Call the Equip method to equip the selected item
+        SaveSystem.Save();
     }
 
     private void UnSelectLastSelected()
