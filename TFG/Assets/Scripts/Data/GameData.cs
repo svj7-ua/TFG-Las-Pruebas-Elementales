@@ -17,13 +17,9 @@ public static class GameData
 
     public static EnumRunes equipedRune = EnumRunes.None; // The type of rune the player has selected
 
-    // Settings
-    public static float volume = 1.0f; // The volume of the game, default is 1.0 (100%)
-    public static int resolutionIndex = 0; // The index of the resolution selected by the player
+    // Settings (volume, display, resolution, fullscreen) live in GameSettings
 
-    public static int displayIndex = 0; // The index of the display selected by the player
-
-    public static void LoadPlayerData(PlayerGameData data)
+/*     public static void LoadPlayerData(PlayerGameData data)
     {
         gems = data.gems;
         equipedRune = (EnumRunes)data.equipedRune;
@@ -50,7 +46,7 @@ public static class GameData
         resolutionIndex = data.resolutionIndex; // Load the resolution index from the saved data
         displayIndex = data.displayIndex; // Load the display index from the saved data
 
-    }
+    } */
 
     public static int unlockeableRunesAmount = 27; // The amount of runes that can be unlocked
 

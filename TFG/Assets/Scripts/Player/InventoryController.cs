@@ -293,6 +293,7 @@ public class InventoryController : MonoBehaviour
 
         Debug.Log("Gems before: "+ GameData.gems +" Gems picked up during run: " + gemsPickedUpDuringRun);
         GameData.gems += gemsPickedUpDuringRun; // Add the gems picked up during the run to the total gems
+        SaveSystem.Save();  //Saves after run ended.
         summaryPanel.SetActive(true); // Show the summary panel
 
     }

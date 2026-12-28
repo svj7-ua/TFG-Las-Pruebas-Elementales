@@ -124,6 +124,8 @@ public class BuyUnlockeableController : MonoBehaviour
             Debug.Log("Rune Unlocked: " + rune.ToString());
         }
 
+        SaveSystem.Save();  // Saves the purchase
+
     }
 
     void OnTriggerEnter(Collider other)
