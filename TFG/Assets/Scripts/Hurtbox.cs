@@ -289,9 +289,9 @@ public class Hurtbox : MonoBehaviour
         if (isArcaned) return;
 
         float finalArcaneDuration = arcaneDuration; // Set the final arcane duration
-        if (isResistantToArcane || (isEnemy && !playerInventoryController.ignoredImmunities[(int)EnumElementTypes.Arcane]))
+        if (isResistantToArcane && !(isEnemy && playerInventoryController.ignoredResistances[(int)EnumElementTypes.Arcane]))
         {
-            finalArcaneDuration /= 2.0f; // Halve the arcane duration if the player is resistant to arcane
+            finalArcaneDuration /= 2.0f; // Halve the arcane duration if the target is resistant to arcane
         }
 
         isArcaned = true; // Set the arcaned state to true
@@ -323,7 +323,7 @@ public class Hurtbox : MonoBehaviour
     {
         if (isElectrified) return; // If the target is already electrified, do nothing
 
-        if (isResistantToLightning || (isEnemy && !playerInventoryController.ignoredResistances[(int)EnumElementTypes.Lightning]))
+        if (isResistantToLightning && !(isEnemy && playerInventoryController.ignoredResistances[(int)EnumElementTypes.Lightning]))
         {
             // If the target is resistant to lightning, do nothing
             return;
@@ -358,10 +358,10 @@ public class Hurtbox : MonoBehaviour
 
         Debug.Log("SlowTarget called on " + gameObject.name); // Debug message to check if the function is called
 
-        // If the player is resitant to Wind or if the enemy is resistant and the player is not ignoring the resistance
-        if (isResistantToWind || (isEnemy && !playerInventoryController.ignoredResistances[(int)EnumElementTypes.Wind]))
+        // If the target is resistant to wind, unless it is an enemy and the player ignores that resistance
+        if (isResistantToWind && !(isEnemy && playerInventoryController.ignoredResistances[(int)EnumElementTypes.Wind]))
         {
-            finalSlowDuration /= 2.0f; // Halve the slow duration if the player is resistant to wind
+            finalSlowDuration /= 2.0f; // Halve the slow duration if the target is resistant to wind
         }
 
         isSlowed = true; // Set the slowed state to true
